@@ -125,7 +125,7 @@ export const SERVICES: Service[] = [
       },
       {
         id: 9,
-        name: "Dienedy",
+        name: "Diened",
         role: "Makeup Artist",
         image: "https://i.postimg.cc/pdrNM7Cy/640458244-18349365037237488-6493662517634717829-n.jpg",
         instagramHandle: "@distudierbeauty",
