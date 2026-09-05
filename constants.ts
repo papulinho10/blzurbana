@@ -4,7 +4,6 @@ import { Service, Testimonial, Benefit, FaqItem } from './types';
 // Updated Contact Info
 export const WHATSAPP_NUMBER = "5554999541257"; 
 export const WHATSAPP_LINK = `https://wa.me/${WHATSAPP_NUMBER}?text=Olá! Gostaria de agendar um horário e viver a experiência Beleza Urbana.`;
-export const OFFER_WHATSAPP_LINK = `https://wa.me/${WHATSAPP_NUMBER}?text=Olá! Gostaria de resgatar o cupom de *15%* de desconto na minha *primeira visita* e viver a experiência Beleza Urbana.`;
 export const INSTAGRAM_LINK = "https://www.instagram.com/blzaurbana_/";
 export const ADDRESS = "Avelino Alves de Moraes, 88 - Centro, Gramado - RS, 95670-000";
 export const GOOGLE_MAPS_LINK = "https://www.google.com/maps/search/?api=1&query=Avelino+Alves+de+Moraes,+88+-+Centro,+Gramado+-+RS,+95670-000";

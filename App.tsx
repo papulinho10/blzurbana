@@ -2,7 +2,6 @@ import React, { useState, useRef, useEffect } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import Benefits from './components/Benefits';
-import Offer from './components/Offer';
 import Services from './components/Services';
 import Testimonials from './components/Testimonials';
 import Gallery from './components/Gallery';
@@ -49,7 +48,6 @@ function App() {
           <>
             <Hero />
             <Benefits />
-            <Offer />
             <Services onServiceClick={handleServiceSelect} />
             <Gallery />
             <ContactStrip />
