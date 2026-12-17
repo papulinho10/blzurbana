@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useLayoutEffect } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import Benefits from './components/Benefits';
@@ -17,37 +17,66 @@ import { SERVICES, CHRISTMAS_MODE } from './constants';
 function App() {
   const [selectedServiceId, setSelectedServiceId] = useState<number | null>(null);
   const scrollPositionRef = useRef(0);
+  const restoreScrollRef = useRef(false);
 
+  // Abre um serviço: guarda a altura em que a pessoa estava na página inicial e cria uma
+  // entrada no histórico, para o "voltar" do navegador ou do celular trazer ela de volta
   const handleServiceSelect = (id: number) => {
     scrollPositionRef.current = window.scrollY;
+    window.history.pushState({ serviceId: id }, '');
     setSelectedServiceId(id);
   };
 
+  // Troca de serviço dentro da página de serviço (o "voltar" continua levando à página inicial)
+  const handleSwitchService = (id: number) => {
+    window.history.replaceState({ serviceId: id }, '');
+    setSelectedServiceId(id);
+  };
+
+  // Botões de voltar da página de serviço: voltam pelo histórico, igual ao "voltar" do celular
   const handleBackToHome = () => {
+    if (window.history.state?.serviceId) {
+      window.history.back();
+    } else {
+      restoreScrollRef.current = true;
+      setSelectedServiceId(null);
+    }
+  };
+
+  // Logo e menu do cabeçalho: vão para a página inicial e o próprio cabeçalho cuida da rolagem
+  const handleHeaderNavigateHome = () => {
+    restoreScrollRef.current = false;
+    if (window.history.state?.serviceId) window.history.replaceState(null, '');
     setSelectedServiceId(null);
   };
 
-  // Troca de serviço dentro da página de serviço (mantém a posição salva da página inicial)
-  const handleSwitchService = (id: number) => {
-    setSelectedServiceId(id);
-  };
-
-  // Restore scroll position when returning to home
+  // "Voltar" e "avançar" do navegador ou do celular
   useEffect(() => {
-    if (selectedServiceId === null) {
-      // Small timeout to ensure DOM is rendered
-      setTimeout(() => {
-        window.scrollTo(0, scrollPositionRef.current);
-      }, 0);
-    }
+    const handlePopState = (event: PopStateEvent) => {
+      const id: number | null = event.state?.serviceId ?? null;
+      if (id === null) restoreScrollRef.current = true;
+      setSelectedServiceId(id);
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  // Ao voltar para a página inicial, retorna na hora para a mesma altura de antes (sem animação)
+  useLayoutEffect(() => {
+    if (selectedServiceId !== null || !restoreScrollRef.current) return;
+    restoreScrollRef.current = false;
+    const top = scrollPositionRef.current;
+    window.scrollTo({ top, behavior: 'instant' });
+    // Confirma a posição depois que o navegador termina de desenhar a página
+    requestAnimationFrame(() => window.scrollTo({ top, behavior: 'instant' }));
   }, [selectedServiceId]);
 
   const selectedService = SERVICES.find(s => s.id === selectedServiceId);
 
   return (
     <div className="min-h-screen bg-neutral-950 text-neutral-200 overflow-x-hidden font-sans">
-      <Header onNavigateHome={handleBackToHome} isHomePage={!selectedServiceId} />
-      
+      <Header onNavigateHome={handleHeaderNavigateHome} isHomePage={!selectedServiceId} />
+
       <main>
         {selectedServiceId && selectedService ? (
           <ServiceDetail

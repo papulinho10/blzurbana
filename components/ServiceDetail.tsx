@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import {
   ArrowLeft,
@@ -174,8 +174,12 @@ const ServiceDetail: React.FC<ServiceDetailProps> = ({ service, onBack, onSelect
     `Olá! Quero agendar ${service.title} na Beleza Urbana. Quais horários vocês têm?`
   )}`;
 
+  // Ao abrir a página do serviço, começa sempre do topo, na hora (sem animação)
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, []);
+
   useEffect(() => {
-    window.scrollTo(0, 0);
     const handleScroll = () => setIsScrolled(window.scrollY > 300);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
