@@ -19,7 +19,7 @@ const About: React.FC = () => {
         >
           <div className="relative z-10 border-4 border-white p-2 transform -rotate-3 bg-brand-pink">
                <img 
-                src="https://i.postimg.cc/8cWt5HSn/interior-principal.avif" 
+                src="/img/ambiente/interior-principal.webp" 
                 alt="Manifesto Visual" 
                 className="w-full h-auto grayscale contrast-125"
                 loading="lazy"

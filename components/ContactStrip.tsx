@@ -1,86 +1,97 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { MessageCircle, Instagram, MapPin, ArrowRight } from 'lucide-react';
-import { WHATSAPP_LINK, INSTAGRAM_LINK, GOOGLE_MAPS_LINK, ADDRESS } from '../constants';
+import { MessageCircle, Instagram, MapPin, ArrowUpRight, LucideIcon } from 'lucide-react';
+import { WHATSAPP_LINK, INSTAGRAM_LINK, GOOGLE_MAPS_LINK } from '../constants';
 
+interface Contact {
+  href: string;
+  icon: LucideIcon;
+  title: string;
+  detail: string;
+  color: string;
+  iconBg: string;
+  iconHover: string;
+  pulse?: string;
+}
+
+const CONTACTS: Contact[] = [
+  {
+    href: WHATSAPP_LINK,
+    icon: MessageCircle,
+    title: 'Agende pelo WhatsApp',
+    detail: '(54) 99954-1257',
+    color: 'text-[#25D366]',
+    iconBg: 'bg-[#25D366]/10 group-hover:bg-[#25D366]',
+    iconHover: 'group-hover:text-black',
+    pulse: 'bg-[#25D366]/30',
+  },
+  {
+    href: INSTAGRAM_LINK,
+    icon: Instagram,
+    title: 'Siga o movimento',
+    detail: '@blzaurbana_',
+    color: 'text-brand-pink',
+    iconBg: 'bg-brand-pink/10 group-hover:bg-brand-pink',
+    iconHover: 'group-hover:text-white',
+  },
+  {
+    href: GOOGLE_MAPS_LINK,
+    icon: MapPin,
+    title: 'Visite o espaço',
+    detail: 'Avelino Alves de Moraes, 88 · Centro',
+    color: 'text-brand-cyan',
+    iconBg: 'bg-brand-cyan/10 group-hover:bg-brand-cyan',
+    iconHover: 'group-hover:text-black',
+  },
+];
+
+// Faixa de contato compacta: WhatsApp, Instagram e endereço numa barra só
 const ContactStrip: React.FC = () => {
   return (
-    <section id="contato" className="bg-brand-dark py-16 border-t border-b border-white/10 relative overflow-hidden">
-      <div className="absolute top-0 right-0 w-64 h-64 rounded-full" style={{ background: 'radial-gradient(circle, rgba(57,173,221,0.05) 0%, rgba(57,173,221,0) 70%)' }}></div>
-      
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          
-          {/* WhatsApp Card */}
-          <motion.a 
-            href={WHATSAPP_LINK}
-            target="_blank"
-            rel="noopener noreferrer"
-            whileHover={{ y: -5 }}
-            className="group bg-[#150a1f] p-8 border border-white/5 hover:border-[#25D366] transition-all flex flex-col items-center text-center rounded-sm"
-          >
-            <div className="w-16 h-16 bg-[#25D366]/10 rounded-full flex items-center justify-center mb-4 group-hover:bg-[#25D366] transition-colors">
-              <motion.div
-                animate={{ scale: [1, 1.1, 1] }}
-                transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+    <section id="contato" className="relative bg-brand-darker py-10 md:py-12">
+      <div className="mx-auto max-w-7xl px-6">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.6 }}
+          className="bg-gradient-to-r from-brand-pink via-brand-purple to-brand-cyan p-px shadow-[0_0_40px_rgba(131,3,175,0.25)]"
+        >
+          <div className="grid grid-cols-1 divide-y divide-white/10 bg-[#120819] md:grid-cols-3 md:divide-x md:divide-y-0">
+            {CONTACTS.map(({ href, icon: Icon, title, detail, color, iconBg, iconHover, pulse }) => (
+              <a
+                key={title}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center gap-4 px-5 py-4 transition-colors duration-300 hover:bg-white/[0.04] md:px-6 md:py-5"
               >
-                <MessageCircle size={32} className="text-[#25D366] group-hover:text-black transition-colors" />
-              </motion.div>
-            </div>
-            <h3 className="text-white font-bold text-xl uppercase mb-2">Agende pelo Whats</h3>
-            <p className="text-gray-400 text-sm mb-4">Atendimento rápido e personalizado.</p>
-            <span className="text-[#25D366] font-bold text-sm uppercase tracking-wider flex items-center gap-2 group-hover:gap-3 transition-all">
-              Chamar Agora <ArrowRight size={16} />
-            </span>
-          </motion.a>
+                <span className="relative flex h-12 w-12 shrink-0 items-center justify-center">
+                  {pulse && (
+                    <span
+                      aria-hidden="true"
+                      className={`absolute inset-0 rounded-full motion-safe:animate-ping ${pulse}`}
+                      style={{ animationDuration: '2.4s' }}
+                    />
+                  )}
+                  <span className={`relative flex h-12 w-12 items-center justify-center rounded-full transition-colors duration-300 ${iconBg}`}>
+                    <Icon size={22} className={`transition-colors duration-300 ${color} ${iconHover}`} />
+                  </span>
+                </span>
 
-          {/* Instagram Card */}
-          <motion.a 
-            href={INSTAGRAM_LINK}
-            target="_blank"
-            rel="noopener noreferrer"
-            whileHover={{ y: -5 }}
-            className="group bg-[#150a1f] p-8 border border-white/5 hover:border-brand-pink transition-all flex flex-col items-center text-center rounded-sm"
-          >
-            <div className="w-16 h-16 bg-brand-pink/10 rounded-full flex items-center justify-center mb-4 group-hover:bg-brand-pink transition-colors">
-              <motion.div
-                animate={{ rotate: [0, 10, -10, 0] }}
-                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-              >
-                <Instagram size={32} className="text-brand-pink group-hover:text-white transition-colors" />
-              </motion.div>
-            </div>
-            <h3 className="text-white font-bold text-xl uppercase mb-2">Siga o Movimento</h3>
-            <p className="text-gray-400 text-sm mb-4">Inspirações diárias e nosso lifestyle.</p>
-            <span className="text-brand-pink font-bold text-sm uppercase tracking-wider flex items-center gap-2 group-hover:gap-3 transition-all">
-              Ver Perfil <ArrowRight size={16} />
-            </span>
-          </motion.a>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm font-black uppercase tracking-wide text-white">{title}</span>
+                  <span className="block text-sm font-medium leading-snug text-gray-400">{detail}</span>
+                </span>
 
-          {/* Location Card */}
-          <motion.a 
-            href={GOOGLE_MAPS_LINK}
-            target="_blank"
-            rel="noopener noreferrer"
-            whileHover={{ y: -5 }}
-            className="group bg-[#150a1f] p-8 border border-white/5 hover:border-brand-cyan transition-all flex flex-col items-center text-center rounded-sm"
-          >
-            <div className="w-16 h-16 bg-brand-cyan/10 rounded-full flex items-center justify-center mb-4 group-hover:bg-brand-cyan transition-colors">
-              <motion.div
-                animate={{ y: [0, -5, 0] }}
-                transition={{ duration: 2, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-              >
-                <MapPin size={32} className="text-brand-cyan group-hover:text-black transition-colors" />
-              </motion.div>
-            </div>
-            <h3 className="text-white font-bold text-xl uppercase mb-2">Visite o Espaço</h3>
-            <p className="text-gray-400 text-sm mb-4 max-w-[200px]">{ADDRESS}</p>
-            <span className="text-brand-cyan font-bold text-sm uppercase tracking-wider flex items-center gap-2 group-hover:gap-3 transition-all">
-              Abrir Mapa <ArrowRight size={16} />
-            </span>
-          </motion.a>
-
-        </div>
+                <ArrowUpRight
+                  size={20}
+                  className={`shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 ${color}`}
+                />
+              </a>
+            ))}
+          </div>
+        </motion.div>
       </div>
     </section>
   );

@@ -2,14 +2,16 @@ import React from 'react';
 import { Instagram, MapPin, Phone, Clock } from 'lucide-react';
 import { motion } from 'framer-motion';
 import Button from './ui/Button';
-import { WHATSAPP_LINK, NAV_LINKS } from '../constants';
+import { WHATSAPP_LINK, NAV_LINKS, CHRISTMAS_MODE } from '../constants';
 
 const Footer: React.FC = () => {
   return (
     <footer className="bg-black pt-20 pb-10 border-t border-white/10">
       {/* Final CTA */}
       <div className="max-w-4xl mx-auto px-6 text-center mb-20 flex flex-col items-center">
-        <h2 className="font-black text-4xl md:text-6xl text-white mb-6 uppercase">Pronta para Brilhar?</h2>
+        <h2 className="font-black text-4xl md:text-6xl text-white mb-6 uppercase">
+          {CHRISTMAS_MODE ? 'Pronta para Brilhar nas Festas?' : 'Pronta para Brilhar?'}
+        </h2>
         <p className="text-gray-400 mb-8 text-lg font-medium">
           A sua melhor versão te espera no centro de Gramado.
         </p>
@@ -78,7 +80,7 @@ const Footer: React.FC = () => {
         {/* Map Placeholder */}
         <div className="h-48 bg-[#1a1a1a] relative overflow-hidden group">
              <img 
-                src="https://i.postimg.cc/dVRLJTTw/por-do-sol.avif" 
+                src="/img/ambiente/por-do-sol.webp" 
                 alt="Mapa" 
                 className="w-full h-full object-cover opacity-30 group-hover:opacity-50 transition-opacity grayscale"
              />
@@ -90,7 +92,10 @@ const Footer: React.FC = () => {
 
       <div className="max-w-7xl mx-auto px-6 mt-16 pt-8 border-t border-white/5 text-center md:text-left flex flex-col md:flex-row justify-between items-center text-gray-600 text-xs font-bold uppercase tracking-wider">
         <p>&copy; {new Date().getFullYear()} Beleza Urbana. Todos os direitos reservados.</p>
-        <p className="mt-2 md:mt-0">Dinamismo • Diversidade • União</p>
+        <p className="mt-2 md:mt-0">
+          {CHRISTMAS_MODE && <span className="text-brand-yellow">Boas Festas! • </span>}
+          Dinamismo • Diversidade • União
+        </p>
       </div>
     </footer>
   );

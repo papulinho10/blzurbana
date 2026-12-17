@@ -12,7 +12,6 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://i.postimg.cc">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
 
     <script>
@@ -30,6 +29,8 @@
                 yellow: '#F4CD79',
                 dark: '#0F0518', // Deep dark purple/black background
                 darker: '#08020D',
+                red: '#D7263D', // Natal
+                green: '#22A06B', // Natal
               }
             },
             backgroundImage: {
@@ -73,6 +74,257 @@
       }
       .scrollbar-hide::-webkit-scrollbar {
         display: none; /* Chrome, Safari and Opera */
+      }
+
+      /* ===== Decorações de Natal ===== */
+
+      /* Neve caindo */
+      .snowflake {
+        position: absolute;
+        top: -12px;
+        animation-name: snow-fall;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+        will-change: transform;
+      }
+      .snowflake > span {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: 9999px;
+        background: #fff;
+        box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+        animation: snow-sway ease-in-out infinite alternate;
+      }
+      @keyframes snow-fall {
+        from { transform: translate3d(0, 0, 0); }
+        to { transform: translate3d(0, 110vh, 0); }
+      }
+      @keyframes snow-sway {
+        from { transform: translateX(calc(var(--sway, 15px) * -1)); }
+        to { transform: translateX(var(--sway, 15px)); }
+      }
+
+      /* Varal de luzes */
+      .xmas-lights {
+        position: absolute;
+        top: 0;
+        left: -16px;
+        display: flex;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        white-space: nowrap;
+      }
+      .xmas-lights li {
+        position: relative;
+        flex: 0 0 auto;
+        width: 12px;
+        height: 22px;
+        margin: 18px 22px 0;
+        border-radius: 50%;
+        background: var(--bulb);
+        box-shadow: 0 6px 22px 3px var(--bulb);
+        animation: bulb-glow 1.6s ease-in-out infinite alternate;
+      }
+      .xmas-lights li::before { /* soquete */
+        content: '';
+        position: absolute;
+        top: -5px;
+        left: 2px;
+        width: 8px;
+        height: 7px;
+        border-radius: 2px;
+        background: #4b4458;
+      }
+      .xmas-lights li::after { /* fio */
+        content: '';
+        position: absolute;
+        top: -16px;
+        left: 6px;
+        width: 56px;
+        height: 18px;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.22);
+        border-radius: 50%;
+      }
+      @keyframes bulb-glow {
+        from { opacity: 1; box-shadow: 0 6px 22px 3px var(--bulb); }
+        to { opacity: 0.4; box-shadow: 0 6px 8px 0 var(--bulb); }
+      }
+
+      /* Bolas de Natal balançando */
+      .xmas-swing {
+        transform-origin: top center;
+        animation: xmas-swing 4s ease-in-out infinite;
+      }
+      @keyframes xmas-swing {
+        0%, 100% { transform: rotate(4deg); }
+        50% { transform: rotate(-4deg); }
+      }
+
+      /* Rolagem automática para a esquerda (avaliações, portfólio e faixas) */
+      .marquee-track {
+        animation: marquee-left linear infinite;
+        will-change: transform;
+      }
+      .marquee:hover .marquee-track,
+      .marquee[data-paused="true"] .marquee-track {
+        animation-play-state: paused;
+      }
+      @keyframes marquee-left {
+        from { transform: translate3d(0, 0, 0); }
+        to { transform: translate3d(-50%, 0, 0); }
+      }
+
+      /* Luzes desfocadas flutuando */
+      .bokeh {
+        position: absolute;
+        border-radius: 9999px;
+        filter: blur(18px);
+        animation: bokeh-float ease-in-out infinite alternate;
+      }
+      @keyframes bokeh-float {
+        from { transform: translate3d(0, 0, 0) scale(1); }
+        to { transform: translate3d(var(--dx, 20px), var(--dy, -40px), 0) scale(1.15); }
+      }
+
+      /* Texto com brilho dourado passando */
+      .text-shimmer {
+        background: linear-gradient(110deg, #F4CD79 0%, #FFF3CF 18%, #E14E72 38%, #D7263D 55%, #F4CD79 75%, #FFF3CF 88%, #F4CD79 100%);
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: text-shimmer 5s linear infinite;
+      }
+      @keyframes text-shimmer {
+        to { background-position: 200% center; }
+      }
+
+      /* Brilho de "carregando" enquanto a foto não chega */
+      .img-skeleton {
+        background: linear-gradient(100deg, #140a1d 30%, #2a1636 50%, #140a1d 70%);
+        background-size: 200% 100%;
+        animation: img-skeleton 1.4s ease-in-out infinite;
+      }
+      @keyframes img-skeleton {
+        from { background-position: 100% 0; }
+        to { background-position: -100% 0; }
+      }
+
+      /* Zoom lento nas fotos grandes */
+      .kenburns {
+        animation: kenburns 18s ease-in-out infinite alternate;
+        will-change: transform;
+      }
+      @keyframes kenburns {
+        from { transform: scale(1.02) translate3d(0, 0, 0); }
+        to { transform: scale(1.12) translate3d(-2%, -2%, 0); }
+      }
+
+      /* Brilho que atravessa a foto de tempos em tempos */
+      .photo-shine {
+        background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.22) 50%, transparent 65%);
+        background-size: 250% 100%;
+        background-repeat: no-repeat;
+        animation: photo-shine 7s ease-in-out infinite;
+      }
+      @keyframes photo-shine {
+        0%, 60% { background-position: 150% 0; }
+        100% { background-position: -100% 0; }
+      }
+
+      /* Luz que segue o mouse nos cards */
+      .spotlight::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(220px circle at var(--x, 50%) var(--y, 50%), var(--spot, rgba(255, 255, 255, 0.12)), transparent 65%);
+        opacity: 0;
+        transition: opacity 0.3s;
+        pointer-events: none;
+      }
+      .spotlight:hover::before { opacity: 1; }
+
+      /* Ícones animados dos pilares */
+      .icon-zap { animation: icon-zap 3s infinite; }
+      @keyframes icon-zap {
+        0%, 86%, 100% { opacity: 1; filter: none; }
+        88% { opacity: 0.35; }
+        90% { opacity: 1; filter: drop-shadow(0 0 6px currentColor); }
+        93% { opacity: 0.5; }
+        95% { opacity: 1; }
+      }
+      .icon-heart { animation: icon-heart 1.6s ease-in-out infinite; }
+      @keyframes icon-heart {
+        0%, 40%, 100% { transform: scale(1); }
+        10% { transform: scale(1.22); }
+        20% { transform: scale(1); }
+        30% { transform: scale(1.12); }
+      }
+      .icon-sparkle { animation: icon-sparkle 2.6s ease-in-out infinite; }
+      @keyframes icon-sparkle {
+        0%, 100% { transform: rotate(0deg) scale(1); }
+        50% { transform: rotate(20deg) scale(1.15); }
+      }
+      .icon-bounce { animation: icon-bounce 2.2s ease-in-out infinite; }
+      @keyframes icon-bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-3px); }
+      }
+
+      /* Brilho pulsando atrás do botão de agendar */
+      .cta-glow::before {
+        content: '';
+        position: absolute;
+        inset: -6px;
+        z-index: -1;
+        background: linear-gradient(90deg, #E14E72, #8303AF, #39ADDD);
+        filter: blur(14px);
+        transform: skewX(-10deg);
+        opacity: 0.5;
+        animation: cta-glow 2.4s ease-in-out infinite;
+        pointer-events: none;
+      }
+      @keyframes cta-glow {
+        0%, 100% { opacity: 0.3; }
+        50% { opacity: 0.8; }
+      }
+
+      /* Ícone que balança ao passar o mouse no card */
+      .group:hover .icon-wiggle { animation: icon-wiggle 0.6s ease-in-out; }
+      @keyframes icon-wiggle {
+        0%, 100% { transform: rotate(0deg) scale(1); }
+        25% { transform: rotate(-12deg) scale(1.12); }
+        75% { transform: rotate(10deg) scale(1.12); }
+      }
+
+      /* Letreiros em neon */
+      .neon-pink {
+        color: #fff;
+        text-shadow: 0 0 4px #fff, 0 0 10px #E14E72, 0 0 22px #E14E72, 0 0 40px #E14E72;
+        animation: neon-flicker 6s infinite;
+      }
+      @keyframes neon-flicker {
+        0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; }
+        20%, 24%, 55% { opacity: 0.55; }
+      }
+      .neon-gold {
+        color: #FFF8E6;
+        animation: neon-breathe 3.5s ease-in-out infinite;
+      }
+      @keyframes neon-breathe {
+        0%, 100% { text-shadow: 0 0 4px #fff, 0 0 10px #F4CD79, 0 0 22px #F4CD79; }
+        50% { text-shadow: 0 0 6px #fff, 0 0 16px #F4CD79, 0 0 40px #F4CD79, 0 0 60px #F4CD79; }
+      }
+
+      /* Menos movimento para quem pediu isso no sistema */
+      @media (prefers-reduced-motion: reduce) {
+        .snowflake { display: none; }
+        .xmas-lights li, .xmas-swing, .bokeh, .text-shimmer, .img-skeleton, .kenburns, .neon-pink, .neon-gold, .photo-shine,
+        .icon-zap, .icon-heart, .icon-sparkle, .icon-bounce, .cta-glow::before, .group:hover .icon-wiggle { animation: none; }
+        .marquee-track { animation: none; }
+        .marquee { overflow-x: auto; }
       }
     </style>
   <script type="importmap">

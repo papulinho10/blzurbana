@@ -13,9 +13,12 @@ export interface Service {
   id: number;
   title: string;
   description: string;
-  fullDescription: string; // Descrição longa para a página interna
+  fullDescription: string; // Descrição longa (texto de referência)
+  tagline?: string; // Frase curta mostrada no topo da página do serviço
+  highlights?: string[]; // Destaques curtos (selos) da página do serviço
   features: string[]; // Lista de diferenciais
   image: string; // Imagem principal (capa)
+  imagePosition?: string; // Enquadramento da capa no card (CSS object-position, ex.: "center 40%"); padrão: topo
   galleryImages: string[]; // Galeria de rolagem
   collaborators: Collaborator[]; // Quem faz o serviço
 }
