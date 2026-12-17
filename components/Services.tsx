@@ -2,11 +2,20 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { SERVICES, WHATSAPP_LINK } from '../constants';
 import Button from './ui/Button';
-import { Coffee, Camera, Sunset } from 'lucide-react';
+import SmartImage from './ui/SmartImage';
+import Experience from './Experience';
+import { ArrowUpRight, ArrowRight } from 'lucide-react';
 
 interface ServicesProps {
   onServiceClick?: (id: number) => void;
 }
+
+// Cores das etiquetas de título, alternadas entre os cards (mesmo estilo dos botões do site)
+const CARD_ACCENTS = [
+  'bg-brand-pink text-white shadow-[5px_5px_0_0_#39ADDD]',
+  'bg-brand-purple text-white shadow-[5px_5px_0_0_#F4CD79]',
+  'bg-brand-cyan text-brand-darker shadow-[5px_5px_0_0_#E14E72]',
+];
 
 const Services: React.FC<ServicesProps> = ({ onServiceClick }) => {
   return (
@@ -24,171 +33,82 @@ const Services: React.FC<ServicesProps> = ({ onServiceClick }) => {
           </div>
         </div>
 
-        <div className="columns-1 md:columns-2 lg:columns-4 gap-8">
-          {SERVICES.map((service, index) => (
-            <motion.div
-              key={service.id}
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1, duration: 0.5 }}
-              className="group relative cursor-pointer break-inside-avoid mb-8"
-              onClick={() => onServiceClick && onServiceClick(service.id)}
-            >
-              {/* Card Container */}
-              <div className="absolute inset-0 bg-gray-800 transform transition-transform duration-300 group-hover:-translate-y-2 group-hover:-translate-x-2 border border-white/10 z-0"></div>
-              
-              <motion.div 
-                className="relative z-10 overflow-hidden bg-black border border-white/5 h-[500px] flex flex-col"
-                whileInView={{ borderColor: '#E14E72' }}
-                viewport={{ amount: 0.6 }}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16">
+          {SERVICES.map((service, index) => {
+            const openService = () => onServiceClick && onServiceClick(service.id);
+            return (
+              <motion.div
+                key={service.id}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ delay: (index % 3) * 0.12, duration: 0.6, ease: 'easeOut' }}
+                className="group relative cursor-pointer outline-none"
+                onClick={openService}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openService();
+                  }
+                }}
+                role="button"
+                tabIndex={0}
+                aria-label={`Ver detalhes: ${service.title}`}
               >
-                <div className="relative h-[280px]">
-                  <motion.img 
-                    src={service.image} 
-                    alt={service.title} 
-                    className="w-full h-full object-cover object-top block relative z-10"
-                    loading="lazy"
-                    initial={{ opacity: 0.6, grayscale: 1 }}
-                    whileInView={{ opacity: 1, grayscale: 0 }}
-                    viewport={{ amount: 0.6 }}
-                    transition={{ duration: 0.7 }}
+                {/* Foto de capa */}
+                <div className="relative">
+                  {/* Brilho em degradê ao passar o mouse */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute -inset-1 bg-gradient-to-br from-brand-pink via-brand-purple to-brand-cyan opacity-0 blur-lg transition-opacity duration-500 group-hover:opacity-80 group-focus-visible:opacity-80"
                   />
-                  <div className="absolute -bottom-1 left-0 right-0 h-24 bg-gradient-to-t from-black via-black/80 to-transparent z-20 pointer-events-none" />
+                  <div className="relative aspect-[4/5] overflow-hidden bg-brand-darker ring-1 ring-white/10">
+                    <SmartImage
+                      src={service.image}
+                      alt={service.title}
+                      loading="lazy"
+                      wrapperClassName="absolute inset-0"
+                      className="h-full w-full object-cover object-top transition-transform duration-[1200ms] ease-out group-hover:scale-110"
+                      style={service.imagePosition ? { objectPosition: service.imagePosition } : undefined}
+                    />
+
+                    {/* Número do serviço */}
+                    <span className="absolute left-4 top-4 border border-white/25 bg-black/50 px-3 py-1 text-[11px] font-black tracking-[0.3em] text-white backdrop-blur-sm">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+
+                    {/* Seta */}
+                    <span className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full border border-white/40 bg-black/35 text-white backdrop-blur-md transition-all duration-300 group-hover:rotate-45 group-hover:border-brand-pink group-hover:bg-brand-pink">
+                      <ArrowUpRight size={20} />
+                    </span>
+                  </div>
+
+                  {/* Título em etiqueta inclinada, sobre a borda da foto */}
+                  <h3
+                    className={`absolute -bottom-6 left-4 max-w-[85%] skew-x-[-10deg] px-4 py-2 text-lg sm:text-xl font-black uppercase leading-tight transition-transform duration-300 group-hover:-translate-y-1 ${CARD_ACCENTS[index % CARD_ACCENTS.length]}`}
+                  >
+                    <span className="block skew-x-[10deg]">{service.title}</span>
+                  </h3>
                 </div>
-                
-                <div className="relative z-30 px-6 pb-6 pt-2 flex flex-col justify-start flex-1 bg-black pointer-events-none">
-                  <motion.h3 
-                    className="font-black text-2xl text-white mb-2 uppercase leading-none"
-                    initial={{ y: 0 }}
-                    whileInView={{ y: -10 }}
-                    viewport={{ amount: 0.6 }}
-                    transition={{ duration: 0.5 }}
-                  >
-                    {service.title}
-                  </motion.h3>
-                  <motion.div 
-                    className="h-1 bg-brand-cyan mb-4" 
-                    initial={{ width: 0 }}
-                    whileInView={{ width: 48 }}
-                    viewport={{ amount: 0.6 }}
-                    transition={{ duration: 0.5 }}
-                  />
-                  <motion.p 
-                    className="text-gray-300 text-sm mb-4 font-medium line-clamp-2 md:line-clamp-3"
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ amount: 0.6 }}
-                    transition={{ duration: 0.5, delay: 0.1 }}
-                  >
+
+                {/* Descrição */}
+                <div className="px-1 pt-12">
+                  <p className="text-gray-400 text-sm font-medium leading-relaxed line-clamp-2">
                     {service.description}
-                  </motion.p>
-                  <motion.span 
-                    className="text-xs font-bold text-brand-yellow uppercase tracking-wider"
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ amount: 0.6 }}
-                    transition={{ duration: 0.5, delay: 0.2 }}
-                  >
-                    + Ver Detalhes
-                  </motion.span>
+                  </p>
+                  <span className="mt-4 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-brand-yellow">
+                    Ver detalhes
+                    <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1.5" />
+                  </span>
                 </div>
               </motion.div>
-            </motion.div>
-          ))}
+            );
+          })}
         </div>
 
-        {/* New Bar & Atmosphere Section */}
-        <div className="mt-20 border-t border-white/10 pt-16">
-            <div className="text-center mb-12">
-                <span className="text-brand-pink font-bold uppercase tracking-widest text-sm">Experiência Completa</span>
-                <h2 className="text-3xl md:text-4xl font-black text-white uppercase mt-2">Muito Mais Que Beleza</h2>
-            </div>
+        {/* Experiência completa: bar e vista */}
+        <Experience />
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-                
-                {/* Bar/Lancheria */}
-                <motion.div 
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    className="group bg-[#150a1f] border border-white/10 hover:border-brand-purple transition-all duration-500 rounded-sm overflow-hidden flex flex-col"
-                >
-                    <div className="relative h-64 overflow-hidden">
-                        <motion.img 
-                            src="https://i.postimg.cc/1Xg8SCDp/bar-neon.avif" 
-                            alt="Bar Neon Beleza Urbana" 
-                            className="w-full h-full object-cover"
-                            loading="lazy"
-                            whileInView={{ scale: 1.1 }}
-                            transition={{ duration: 1.5 }}
-                        />
-                         <div className="absolute inset-0 bg-brand-purple/20 group-hover:bg-transparent transition-colors"></div>
-                    </div>
-                    
-                    <div className="p-8 flex-1 flex flex-col">
-                        <div className="flex items-center gap-3 mb-4">
-                            <motion.div 
-                                className="w-10 h-10 bg-brand-purple/20 flex items-center justify-center rounded-full text-brand-purple"
-                                animate={{ 
-                                    scale: [1, 1.2, 1],
-                                    rotate: [0, 10, -10, 0]
-                                }}
-                                transition={{ 
-                                    duration: 3, 
-                                    repeat: Infinity, 
-                                    ease: "easeInOut" 
-                                }}
-                            >
-                                <Coffee size={20} />
-                            </motion.div>
-                            <h3 className="text-2xl font-black text-white uppercase">Bar <span className="text-brand-purple">Exclusivo</span></h3>
-                        </div>
-                        <p className="text-gray-400 leading-relaxed font-medium">
-                            Relaxe em nosso bar enquanto cuida da sua beleza! Um ambiente descontraído com neon vibrante, onde servimos drinks especiais, águas e refrigerantes para tornar sua experiência ainda mais prazerosa.
-                        </p>
-                    </div>
-                </motion.div>
-
-                {/* Vista/Fotos */}
-                <motion.div 
-                    initial={{ opacity: 0, x: 20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    className="group bg-[#150a1f] border border-white/10 hover:border-brand-yellow transition-all duration-500 rounded-sm overflow-hidden flex flex-col"
-                >
-                    <div className="relative h-64 overflow-hidden">
-                         <motion.img 
-                            src="https://i.postimg.cc/dVRLJTTw/por-do-sol.avif" 
-                            alt="Vista do Pôr do Sol" 
-                            className="w-full h-full object-cover"
-                            loading="lazy"
-                            whileInView={{ scale: 1.1 }}
-                            transition={{ duration: 1.5 }}
-                        />
-                         <div className="absolute inset-0 bg-brand-yellow/20 group-hover:bg-transparent transition-colors"></div>
-                    </div>
-
-                    <div className="p-8 flex-1 flex flex-col">
-                        <div className="flex items-center gap-3 mb-4">
-                             <motion.div 
-                                className="w-10 h-10 bg-brand-yellow/20 flex items-center justify-center rounded-full text-brand-yellow"
-                                animate={{ y: [0, -10, 0] }}
-                                transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-                            >
-                                <Sunset size={20} />
-                            </motion.div>
-                            <h3 className="text-2xl font-black text-white uppercase">Vista <span className="text-brand-yellow">Espetacular</span></h3>
-                        </div>
-                        <p className="text-gray-400 leading-relaxed font-medium">
-                            Nossa localização privilegiada oferece uma vista deslumbrante do pôr do sol mais fantástico de Gramado. Além disso, cada canto do nosso salão foi pensado para ser um lugar espetacular para tirar fotos incríveis.
-                        </p>
-                    </div>
-                </motion.div>
-
-            </div>
-        </div>
-        
         <div className="mt-16 text-center">
             <a href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer">
               <Button variant="outline" className="text-white border-white hover:border-brand-yellow hover:text-brand-yellow w-full md:w-auto">Falar com Especialista</Button>

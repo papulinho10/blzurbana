@@ -10,7 +10,9 @@ import Footer from './components/Footer';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 import ContactStrip from './components/ContactStrip';
 import ServiceDetail from './components/ServiceDetail';
-import { SERVICES } from './constants';
+import ChristmasSpecial from './components/ChristmasSpecial';
+import ChristmasTicker from './components/christmas/ChristmasTicker';
+import { SERVICES, CHRISTMAS_MODE } from './constants';
 
 function App() {
   const [selectedServiceId, setSelectedServiceId] = useState<number | null>(null);
@@ -23,6 +25,11 @@ function App() {
 
   const handleBackToHome = () => {
     setSelectedServiceId(null);
+  };
+
+  // Troca de serviço dentro da página de serviço (mantém a posição salva da página inicial)
+  const handleSwitchService = (id: number) => {
+    setSelectedServiceId(id);
   };
 
   // Restore scroll position when returning to home
@@ -43,14 +50,21 @@ function App() {
       
       <main>
         {selectedServiceId && selectedService ? (
-          <ServiceDetail service={selectedService} onBack={handleBackToHome} />
+          <ServiceDetail
+            key={selectedService.id}
+            service={selectedService}
+            onBack={handleBackToHome}
+            onSelectService={handleSwitchService}
+          />
         ) : (
           <>
             <Hero />
+            {CHRISTMAS_MODE && <ChristmasTicker />}
+            {CHRISTMAS_MODE && <ChristmasSpecial />}
+            <ContactStrip />
             <Benefits />
             <Services onServiceClick={handleServiceSelect} />
             <Gallery />
-            <ContactStrip />
             <Testimonials />
             <FAQ />
           </>

@@ -1,7 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
-import { NAV_LINKS, WHATSAPP_LINK } from '../constants';
+import { NAV_LINKS, WHATSAPP_LINK, CHRISTMAS_MODE } from '../constants';
 import Button from './ui/Button';
+import SantaHat from './christmas/SantaHat';
+
+// No Natal, o menu ganha um link para a seção especial
+const MENU_LINKS = CHRISTMAS_MODE ? [{ name: 'NATAL', href: '#natal' }, ...NAV_LINKS] : NAV_LINKS;
 
 interface HeaderProps {
     onNavigateHome?: () => void;
@@ -40,14 +44,17 @@ const Header: React.FC<HeaderProps> = ({ onNavigateHome, isHomePage = true }) =>
   }
 
   return (
-    <header 
+    <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled ? 'bg-brand-dark/95 backdrop-blur-md py-3 shadow-lg border-b border-white/10' : 'bg-transparent py-6'
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
         {/* Logo Conceptualization */}
-        <a href="#" onClick={handleLogoClick} className="flex flex-col leading-none font-black tracking-tighter hover:opacity-80 transition-opacity group">
+        <a href="#" onClick={handleLogoClick} className="relative flex flex-col leading-none font-black tracking-tighter hover:opacity-80 transition-opacity group">
+          {CHRISTMAS_MODE && (
+            <SantaHat className="pointer-events-none absolute -top-4 -left-3 w-9 -rotate-12 drop-shadow-md" />
+          )}
           <div className="flex items-end">
             <span className="text-4xl text-white">B</span>
             <span className="text-4xl text-brand-yellow -ml-1 mb-1">.</span>
@@ -63,12 +70,12 @@ const Header: React.FC<HeaderProps> = ({ onNavigateHome, isHomePage = true }) =>
 
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-8">
-          {NAV_LINKS.map((link) => (
-            <a 
-              key={link.name} 
-              href={link.href} 
+          {MENU_LINKS.map((link) => (
+            <a
+              key={link.name}
+              href={link.href}
               onClick={(e) => handleNavClick(link.href, e)}
-              className="text-sm font-bold text-gray-300 hover:text-brand-cyan transition-colors uppercase tracking-widest relative group"
+              className={`text-sm font-bold ${link.href === '#natal' ? 'text-brand-yellow' : 'text-gray-300'} hover:text-brand-cyan transition-colors uppercase tracking-widest relative group`}
             >
               {link.name}
               <span className="absolute -bottom-1 left-0 w-0 h-[2px] bg-brand-pink transition-all group-hover:w-full"></span>
@@ -82,7 +89,7 @@ const Header: React.FC<HeaderProps> = ({ onNavigateHome, isHomePage = true }) =>
         </nav>
 
         {/* Mobile Toggle */}
-        <button 
+        <button
           className="md:hidden text-white hover:text-brand-pink transition-colors"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
         >
@@ -93,11 +100,11 @@ const Header: React.FC<HeaderProps> = ({ onNavigateHome, isHomePage = true }) =>
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
         <div className="absolute top-full left-0 right-0 bg-brand-dark border-t border-white/10 p-6 md:hidden flex flex-col gap-4 shadow-2xl h-screen">
-          {NAV_LINKS.map((link) => (
-            <a 
-              key={link.name} 
-              href={link.href} 
-              className="text-2xl font-black text-white hover:text-brand-cyan py-4 border-b border-white/5 uppercase"
+          {MENU_LINKS.map((link) => (
+            <a
+              key={link.name}
+              href={link.href}
+              className={`text-2xl font-black ${link.href === '#natal' ? 'text-brand-yellow' : 'text-white'} hover:text-brand-cyan py-4 border-b border-white/5 uppercase`}
               onClick={(e) => handleNavClick(link.href, e)}
             >
               {link.name}

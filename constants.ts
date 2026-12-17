@@ -1,4 +1,4 @@
-import { Heart, Zap, User, Globe, Sparkles } from 'lucide-react';
+import { Heart, Zap, Sparkles, Users } from 'lucide-react';
 import { Service, Testimonial, Benefit, FaqItem } from './types';
 
 // Updated Contact Info
@@ -7,6 +7,10 @@ export const WHATSAPP_LINK = `https://wa.me/${WHATSAPP_NUMBER}?text=Olá! Gostar
 export const INSTAGRAM_LINK = "https://www.instagram.com/blzaurbana_/";
 export const ADDRESS = "Avelino Alves de Moraes, 88 - Centro, Gramado - RS, 95670-000";
 export const GOOGLE_MAPS_LINK = "https://www.google.com/maps/search/?api=1&query=Avelino+Alves+de+Moraes,+88+-+Centro,+Gramado+-+RS,+95670-000";
+
+// Tema de Natal: mude para false para desligar todas as decorações natalinas depois das festas
+export const CHRISTMAS_MODE = true;
+export const CHRISTMAS_WHATSAPP_LINK = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Olá! Quero me arrumar com vocês para as festas de fim de ano. Quais horários vocês têm disponíveis?')}`;
 
 export const NAV_LINKS = [
   { name: 'SERVIÇOS', href: '#servicos' },
@@ -18,26 +22,26 @@ export const BENEFITS: Benefit[] = [
   {
     id: 1,
     title: "Quebra de Padrões",
-    description: "Acreditamos na beleza sem regras. O seu estilo é a nossa inspiração.",
+    description: "Beleza sem regras, do seu jeito.",
     icon: Zap,
   },
   {
     id: 2,
     title: "Autoestima",
-    description: "Mais que estética, um movimento para você se amar do jeito que é.",
+    description: "Se amar do jeito que é.",
     icon: Heart,
   },
   {
     id: 3,
     title: "Interior e Exterior",
-    description: "Conexão total entre como você se sente e como você se expressa.",
-    icon: User,
+    description: "Sentir-se bem e se expressar.",
+    icon: Sparkles,
   },
   {
     id: 4,
     title: "Dinamismo & União",
-    description: "Um espaço plural, diverso e sempre em movimento. Como a cidade.",
-    icon: Globe,
+    description: "Plural, diverso e em movimento.",
+    icon: Users,
   },
 ];
 
@@ -45,6 +49,8 @@ export const SERVICES: Service[] = [
   {
     id: 1,
     title: "Cor e Corte",
+    tagline: "Saúde, brilho e movimento para todos os tipos de fios.",
+    highlights: ["Especialistas em tricologia", "Produtos de alta performance", "Todos os tipos de fios"],
     description: "Tratamentos capilares e cuidados completos para realçar sua beleza natural.",
     fullDescription: "Não é apenas tratar o cabelo, é revitalizar sua identidade. Nossos especialistas em tricologia oferecem cronogramas capilares completos e tratamentos profundos. Utilizamos produtos de alta performance que garantem saúde, brilho e movimento para todos os tipos de fios.",
     features: [
@@ -53,18 +59,18 @@ export const SERVICES: Service[] = [
       "Cronograma Capilar",
       "Finalização Premium"
     ],
-    image: "https://i.postimg.cc/TYPxsdjX/78r87.jpg",
+    image: "/img/servicos/cor-e-corte-capa.webp",
     galleryImages: [
-      "https://i.postimg.cc/PxqwYSzX/Whats-App-Image-2026-01-17-at-00-58-36-(1).jpg",
-      "https://i.postimg.cc/HkxVk6Hs/Whats-App-Image-2026-02-12-at-20-26-59-(17).jpg",
-      "https://i.postimg.cc/zvzqPfGf/servicos-capilares-foto-5.jpg"
+      "/img/servicos/cor-e-corte-1.webp",
+      "/img/servicos/cor-e-corte-2.webp",
+      "/img/servicos/cor-e-corte-3.webp"
     ],
     collaborators: [
       {
         id: 1,
         name: "David Andrade",
         role: "Hair Stylist",
-        image: "https://i.postimg.cc/d1QHhb24/profissional-capilares-1.avif",
+        image: "/img/equipe/capilares-1.webp",
         instagramHandle: "@dwandrade",
         instagramLink: "https://instagram.com/dwandrade/"
       },
@@ -72,7 +78,7 @@ export const SERVICES: Service[] = [
         id: 2,
         name: "Mari Melo",
         role: "Hair Stylist",
-        image: "https://i.postimg.cc/pds7JVLF/profissional-capilares-2-(1).avif",
+        image: "/img/equipe/capilares-2.webp",
         instagramHandle: "@eumarimelo",
         instagramLink: "https://www.instagram.com/eumarimelo/"
       }
@@ -81,6 +87,8 @@ export const SERVICES: Service[] = [
   {
     id: 2,
     title: "Maquiagem Profissional",
+    tagline: "Do natural glow ao artístico, com acabamento perfeito.",
+    highlights: ["Marcas internacionais", "Longa duração", "Casamentos, formaturas e eventos"],
     description: "Maquiagem para eventos especiais, noivas, festas e produção completa com produtos premium.",
     fullDescription: "Realce seus traços com técnicas de maquiagem que variam do natural glow ao artístico impactante. Trabalhamos com marcas internacionais para garantir durabilidade e acabamento perfeito, seja para o seu casamento, formatura ou um evento exclusivo em Gramado.",
     features: [
@@ -89,20 +97,21 @@ export const SERVICES: Service[] = [
       "Pele Blindada",
       "Aplicação de Cílios"
     ],
-    image: "https://i.postimg.cc/7hZynQKn/Whats-App-Image-2026-02-12-at-20-26-59-(7).jpg",
+    image: "/img/servicos/maquiagem-capa.webp",
+    imagePosition: "center 40%",
     galleryImages: [
-      "https://i.postimg.cc/7hZynQKn/Whats-App-Image-2026-02-12-at-20-26-59-(7).jpg",
-      "https://i.postimg.cc/RV8zwdKV/Whats-App-Image-2026-01-17-at-00-58-35-(3).jpg",
-      "https://i.postimg.cc/vH4J8nkd/Whats-App-Image-2026-01-17-at-00-58-33-(1).jpg",
-      "https://i.postimg.cc/FK48xBKq/Whats-App-Image-2026-01-17-at-00-58-38.jpg",
-      "https://i.postimg.cc/qqh1rsRX/maquiagem-profissional-foto-2.jpg"
+      "/img/servicos/maquiagem-1.webp",
+      "/img/servicos/maquiagem-2.webp",
+      "/img/servicos/maquiagem-3.webp",
+      "/img/portfolio/trabalho-01.webp",
+      "/img/servicos/maquiagem-5.webp"
     ],
     collaborators: [
       {
         id: 4,
         name: "Junior Maciel",
         role: "Makeup Artist",
-        image: "https://i.postimg.cc/25N8NwQQ/profissional-maquiagem-2.avif",
+        image: "/img/equipe/maquiagem-2.webp",
         instagramHandle: "@jrmacieel",
         instagramLink: "https://www.instagram.com/jrmacieel/"
       },
@@ -110,7 +119,7 @@ export const SERVICES: Service[] = [
         id: 5,
         name: "Manuela Duarte",
         role: "Makeup Artist",
-        image: "https://i.postimg.cc/bvR8cjY3/profissional-maquiagem-1.avif",
+        image: "/img/equipe/maquiagem-1.webp",
         instagramHandle: "@manueladuartemakeup",
         instagramLink: "https://www.instagram.com/manueladuartemakeup/"
       },
@@ -118,7 +127,7 @@ export const SERVICES: Service[] = [
         id: 6,
         name: "David Andrade",
         role: "Makeup Artist",
-        image: "https://i.postimg.cc/d1QHhb24/profissional-capilares-1.avif",
+        image: "/img/equipe/capilares-1.webp",
         instagramHandle: "@dwandrade",
         instagramLink: "https://instagram.com/dwandrade/"
       },
@@ -126,7 +135,7 @@ export const SERVICES: Service[] = [
         id: 9,
         name: "Diened",
         role: "Makeup Artist",
-        image: "https://i.postimg.cc/pdrNM7Cy/640458244-18349365037237488-6493662517634717829-n.jpg",
+        image: "/img/equipe/maquiagem-3.webp",
         instagramHandle: "@distudierbeauty",
         instagramLink: "https://www.instagram.com/distudierbeauty?igsh=MXVwc3hmYnM0anR6bg%3D%3D"
       }
@@ -135,6 +144,8 @@ export const SERVICES: Service[] = [
   {
     id: 3,
     title: "Nail Design",
+    tagline: "Suas unhas são a tela. A arte é por nossa conta.",
+    highlights: ["Materiais esterilizados", "Esmaltes hipoalergênicos", "Longa duração"],
     description: "Cuidados completos para mãos e pés, nail art personalizada e esmaltação profissional.",
     fullDescription: "Suas unhas são telas em branco e nós somos os artistas. Oferecemos desde a manicure clássica impecável até alongamentos em acrílico com nail arts exclusivas. Utilizamos materiais esterilizados e esmaltes hipoalergênicos de longa duração.",
     features: [
@@ -143,18 +154,18 @@ export const SERVICES: Service[] = [
       "Nail Art Personalizada",
       "Spa dos Pés"
     ],
-    image: "https://i.postimg.cc/PJ9Fv69n/manicure-foto-1.jpg",
+    image: "/img/servicos/nail-1.webp",
     galleryImages: [
-      "https://i.postimg.cc/PJ9Fv69n/manicure-foto-1.jpg",
-      "https://i.postimg.cc/X7BP6bB7/manicure-foto-2.jpg",
-      "https://i.postimg.cc/VNmZt0GL/manicure-foto-3.jpg"
+      "/img/servicos/nail-1.webp",
+      "/img/servicos/nail-2.webp",
+      "/img/servicos/nail-3.webp"
     ],
     collaborators: [
       {
         id: 7,
         name: "Karen Berti",
         role: "Nail Designer",
-        image: "https://i.postimg.cc/W1hJ1Xqg/profissional-nail-karen.avif",
+        image: "/img/equipe/nail-karen.webp",
         instagramHandle: "@karenberti_nails",
         instagramLink: "https://www.instagram.com/karenberti_nails/"
       }
@@ -163,6 +174,8 @@ export const SERVICES: Service[] = [
   {
     id: 4,
     title: "Limpeza de Pele",
+    tagline: "Pele renovada, hidratada e cheia de luminosidade.",
+    highlights: ["Protocolo personalizado", "Para cada tipo de pele", "Renovação celular"],
     description: "Limpeza de pele profunda, tratamentos de limpeza facial e cuidados especializados para seu rosto.",
     fullDescription: "Renove o viço e a saúde da sua pele. Nossa limpeza de pele profunda remove impurezas, células mortas e cravos, promovendo a renovação celular. Protocolos personalizados para cada tipo de pele, garantindo hidratação e luminosidade.",
     features: [
@@ -171,17 +184,17 @@ export const SERVICES: Service[] = [
       "Hidratação Profunda",
       "Massagem Facial Relaxante"
     ],
-    image: "https://i.postimg.cc/bNbjHbT5/limpeza-de-pele-foto-1.jpg",
+    image: "/img/servicos/limpeza-de-pele-1.webp",
     galleryImages: [
-      "https://i.postimg.cc/bNbjHbT5/limpeza-de-pele-foto-1.jpg",
-      "https://i.postimg.cc/W4xnnDS7/file.png"
+      "/img/servicos/limpeza-de-pele-1.webp",
+      "/img/servicos/limpeza-de-pele-2.webp"
     ],
     collaborators: [
       {
         id: 8,
         name: "Natiele",
         role: "Esteticista",
-        image: "https://i.postimg.cc/63DMM8J2/profissional-capilares-3.avif",
+        image: "/img/equipe/limpeza-de-pele.webp",
         instagramHandle: "@limpezadepele_nf",
         instagramLink: "https://www.instagram.com/limpezadepele_nf/"
       }
@@ -190,6 +203,8 @@ export const SERVICES: Service[] = [
   {
     id: 5,
     title: "Sobrancelhas & Cílios",
+    tagline: "Um olhar marcante, com técnicas modernas.",
+    highlights: ["Cílios naturais curvados", "Sobrancelhas alinhadas", "Design para o seu rosto"],
     description: "Realce seu olhar com design de sobrancelhas, lash lifting e brow lamination.",
     fullDescription: "Especialistas em valorizar o seu olhar. Oferecemos técnicas modernas como Lash Lifting para curvar e alongar os cílios naturais, e Brow Lamination para sobrancelhas volumosas e alinhadas, além do design clássico perfeito para o seu rosto.",
     features: [
@@ -198,15 +213,17 @@ export const SERVICES: Service[] = [
       "Brow Lamination",
       "Coloração de Fios"
     ],
-    image: "https://i.postimg.cc/0jbwjds9/ASDFASD.jpg",
+    image: "/img/servicos/sobrancelhas-capa.webp",
     galleryImages: [
-      "https://i.postimg.cc/bNjkzdC4/dfngfgh.jpg"
+      "/img/servicos/sobrancelhas-1.webp"
     ],
     collaborators: []
   },
   {
     id: 6,
     title: "Barbearia",
+    tagline: "Estilo, precisão e acabamento impecável.",
+    highlights: ["Cortes modernos e clássicos", "Toalha quente", "Produtos premium"],
     description: "Cortes masculinos, barba e cuidados com estilo e precisão.",
     fullDescription: "Um espaço dedicado ao estilo masculino. Oferecemos cortes modernos e clássicos, além de design de barba com toalha quente e produtos premium para um acabamento impecável.",
     features: [
@@ -215,12 +232,12 @@ export const SERVICES: Service[] = [
       "Acabamento com Toalha Quente",
       "Hidratação Capilar"
     ],
-    image: "https://i.postimg.cc/nhgQzwVn/2.jpg",
+    image: "/img/servicos/barbearia-1.webp",
     galleryImages: [
-      "https://i.postimg.cc/nhgQzwVn/2.jpg",
-      "https://i.postimg.cc/x1bmwqk1/hjf.jpg",
-      "https://i.postimg.cc/6QJZtwRP/hjkgv.jpg",
-      "https://i.postimg.cc/k5Qb5ZvG/rsex.jpg"
+      "/img/servicos/barbearia-1.webp",
+      "/img/servicos/barbearia-2.webp",
+      "/img/servicos/barbearia-3.webp",
+      "/img/servicos/barbearia-4.webp"
     ],
     collaborators: [
       {
