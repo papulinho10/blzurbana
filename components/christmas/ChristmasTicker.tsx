@@ -21,6 +21,7 @@ const ChristmasTicker: React.FC = () => (
         gap={32}
         direction="right"
         fadeEdges={false}
+        interactive={false}
         renderItem={(text) => (
           <span className="flex items-center gap-8 whitespace-nowrap text-sm font-black uppercase tracking-[0.2em] text-brand-darker md:text-base">
             {text}
@@ -36,6 +37,7 @@ const ChristmasTicker: React.FC = () => (
         speed={70}
         gap={40}
         fadeEdges={false}
+        interactive={false}
         renderItem={(text) => (
           <span className="flex items-center gap-10 whitespace-nowrap text-lg font-black uppercase tracking-wide text-white md:text-2xl">
             {text}
